@@ -8,9 +8,7 @@ This document defines the CAN communication architecture of the Formula SAE elec
 
 ## CAN Network Overview
 
-The EV uses a single shared CAN bus operating at **500 kbit/s**.
-
-All CAN-enabled subsystems communicate through the same physical network.
+The EV uses a single shared CAN bus operating at **500 kbit/s**. All CAN-enabled subsystems communicate through the same physical network.
 
 | Node | Device | Role |
 |---|---|---|
@@ -25,101 +23,68 @@ All CAN-enabled subsystems communicate through the same physical network.
 
 ## CAN Topology
 
-The CAN network uses a linear bus topology.
-
-Physical implementation:
-
-- Shielded twisted pair wiring.
-- CAN High (CAN_H).
-- CAN Low (CAN_L).
-
-| Parameter | Value |
-|---|---|
-| Bus Type | CAN |
-| Baud Rate | 500 kbit/s |
-| Topology | Linear bus |
-| Termination | TBD |
+The CAN network uses a strict linear bus topology to prevent signal reflections. 
 
 ```mermaid
 flowchart LR
-CAN["CAN Bus<br/>500 kbit/s"]
-M150["MoTeC M150<br/>VCU"]
-H300["EMSISO H300<br/>Inverter"]
-BMS["Orion BMS 2"]
-C127["MoTeC C127<br/>Dashboard"]
-PI["Raspberry Pi<br/>Telemetry"]
-TEMP["Temperature Boards<br/>Custom PCB"]
+    CAN["CAN Bus Stub<br/>500 kbit/s"]
+    M150["MoTeC M150<br/>VCU"]
+    H300["EMSISO H300<br/>Inverter"]
+    BMS["Orion BMS 2"]
+    C127["MoTeC C127<br/>Dashboard"]
+    PI["Raspberry Pi<br/>Telemetry"]
+    TEMP["Temperature Boards<br/>Custom PCB"]
 
-M150 --- CAN
-H300 --- CAN
-BMS --- CAN
-C127 --- CAN
-PI --- CAN
-TEMP --- CAN
+    M150 --- CAN
+    H300 --- CAN
+    BMS --- CAN
+    C127 --- CAN
+    PI --- CAN
+    TEMP --- CAN
 ```
 
----
+### Physical Implementation Details
 
-## Communication Matrix
+*   **Wiring:** Shielded twisted pair (STP) cable to reject electromagnetic interference from the high-voltage tractive system.
+*   **Lines:** CAN High (CAN_H) and CAN Low (CAN_L).
+*   **Termination:** Standard 120Ω termination resistors must be placed physically at the two extreme physical ends of the linear bus loop. 
 
-| Source | Destination | Purpose |
-|---|---|---|
-| M150 VCU | H300 Inverter | CANopen control, enable commands, torque requests |
-| H300 Inverter | M150 VCU | Motor speed, temperatures, status, faults |
-| Orion BMS 2 | M150 VCU | SOC, voltage, current, limits, fault status |
-| M150 VCU | C127 Dashboard | Vehicle status |
-| Temperature Boards | M150 VCU | Battery temperature measurements |
-| All CAN Nodes | Raspberry Pi | Telemetry logging |
+| Parameter | Value |
+|---|---|
+| Bus Type | CAN 2.0B |
+| Baud Rate | 500 kbit/s |
+| Topology | Linear Bus |
+| Nominal Bus Impedance | 120Ω |
 
 ---
 
 ## CAN Node Summary
 
-| Node | Function |
-|---|---|
-| MoTeC M150 | Central vehicle controller. Processes driver inputs, manages vehicle state, and commands inverter operation. |
-| EMSISO H300 | CANopen CiA 402 motor controller. Receives torque commands and provides motor and inverter feedback. |
-| Orion BMS 2 | Provides battery status and protection information. |
-| MoTeC C127 | Displays vehicle information to the driver. |
-| Raspberry Pi | Passive CAN telemetry logger. |
-| Temperature Boards | Monitor battery temperatures. |
+### 🧠 MoTeC M150 (VCU)
+Central vehicle controller. Processes driver inputs (like APPS and Brake pressure), manages vehicle state machines (Ready-to-Drive logic), handles safety conflict monitoring, and commands inverter operations.
+
+### ⚙️ EMSISO H300 (Inverter)
+CANopen CiA 402 compliant motor controller. Drives the PMAC motor by receiving high-frequency torque commands and tracking state switches via the `Controlword`. Provides vital telemetry feedback including DC Link Voltage, motor velocity, and thermal states.
+
+### 🔋 Orion BMS 2
+Battery Management System. Continuously monitors cell voltages, internal pack temperatures, and current accumulation. Transmits absolute pack limits, SOC, and instantaneous discharge thresholds to the VCU to prevent over-discharge or thermal runaways.
+
+### 📺 MoTeC C127 (Dashboard)
+Driver display unit. Collects state feedback and fault information directly from the VCU over CAN to display warnings, status indicators, and speed metrics to the driver in real-time.
+
+### 📈 Raspberry Pi (Telemetry)
+A purely passive CAN data logger. Operates in listen-only mode to capture and log raw CAN frames to local storage for post-run analysis. **Crucial Safety Rule:** This node is hardwired so it cannot pull lines low or transmit frames, ensuring it can never disrupt vehicle operation.
+
+### 🌡️ Temperature Boards (Custom PCB)
+Decentralized sensor nodes designed to safely capture individual cell/module temperatures inside the accumulator container and relay raw metrics back to the VCU.
 
 ---
 
-## CANopen Interface
+## DBC & Data Management
 
-The EMSISO H300 communicates using the CANopen CiA 402 drive profile.
+The `.dbc` file is the absolute single source of truth for all CAN communication within the vehicle. 
 
-The M150 VCU controls inverter operation through:
+To prevent documentation drift, the detailed bit-level message summaries and signal structures are automatically parsed out of the design file using an automation script (`generate_docs.py`).
 
-- Network Management (NMT).
-- Process Data Objects (PDOs).
-- Controlword commands.
-- Torque requests.
-
-The inverter provides feedback including:
-
-- Motor speed.
-- Motor temperature.
-- Controller temperature.
-- DC link voltage.
-- Operating status.
-- Fault information.
-
----
-
-## DBC Management
-
-The DBC file is the single source of truth for CAN communication within the vehicle.
-
-The DBC defines:
-
-- CAN message identifiers.
-- Message ownership.
-- Signal definitions.
-- Bit locations.
-- Scaling.
-- Units.
-- PDO mappings.
-
-The DBC is version controlled alongside the EV documentation.
+*   **Master Design File:** `vehicle_network.dbc`
+*   **Detailed Message Catalogue:** See [CAN_Message_Catalogue.md](./CAN_Message_Catalogue.md) for the exact auto-generated index of CAN IDs, byte lengths, bit scaling, and signal locations.
