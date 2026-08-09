@@ -115,7 +115,7 @@
         <mxCell id="dq64RgynJ5EoIUohdAOV-78" parent="m0BHUH_Dx5r6Rkiw62gn-45" style="whiteSpace=wrap;html=1;fillColor=#2B5797;strokeColor=#d6b656;perimeterSpacing=9;verticalAlign=top;fontColor=#FFFFFF;" value="MCU&lt;div&gt;EMDRIVE H300&lt;/div&gt;" vertex="1">
           <mxGeometry height="197.15" width="140" x="520" y="234.45" as="geometry" />
         </mxCell>
-        <UserObject label="&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;b&gt;ACCUMULATOR&lt;/b&gt;" link="data:page/id,Z5CiKAc92W3R7ysi762o" id="SZ0NBh1r8_Vq7NBkSWL8-34">
+        <UserObject label="&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;b&gt;ACCUMULATOR&lt;/b&gt;" link="./accumulator.md" id="SZ0NBh1r8_Vq7NBkSWL8-34">
           <mxCell parent="m0BHUH_Dx5r6Rkiw62gn-45" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;strokeColor=light-dark(#ff0000, #ededed);strokeWidth=4;" vertex="1">
             <mxGeometry height="617" width="261" x="30" y="21.37" as="geometry" />
           </mxCell>
@@ -245,6 +245,9 @@
         </mxCell>
         <mxCell id="cN3LtCSDnLSgoUV_mGi2-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="SENSOR AND INPUTS" vertex="1">
           <mxGeometry height="37.5" width="179.12" x="-1598" y="-2844.5" as="geometry" />
+        </mxCell>
+        <mxCell id="qDyCuu0lDKtM1gb4TQwv-1" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fontColor=#000000;darkOpacity=0.05;fillColor=#FFF9B2;strokeColor=none;fillStyle=solid;direction=west;gradientDirection=north;gradientColor=#FFF2A1;shadow=1;size=20;autosizeText=1;" value="" vertex="1">
+          <mxGeometry height="160" width="160" x="-1520" y="-2800" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
