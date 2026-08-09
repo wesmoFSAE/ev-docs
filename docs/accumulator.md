@@ -1,3 +1,5 @@
+[← Back to System Overview](../README.md)
+
 # Accumulator Overview
 
 The Accumulator is the high-voltage (HV) battery pack providing tractive power to the vehicle. It stores energy in a custom enclosure housing 80 Enepaq VTC6 modules connected in series.
@@ -12,4 +14,4 @@ The Accumulator is the high-voltage (HV) battery pack providing tractive power t
 * **BMS Integration:** Monitored continuously by an Orion BMS 2 (via custom temperature PCBs). If cell voltages or temperatures breach safety thresholds, the BMS opens the hardware shutdown circuit to drop the contactors and isolate high voltage.
 * **CAN Communication:** Broadcasts real-time State of Charge (SOC), maximum discharge current limits, and cell thermal data to the VCU over the CAN bus.
 
-![2026 Accumulator Diagram](accumulator.svg)
+![2026 Accumulator Diagram](./images/accumulator.svg)

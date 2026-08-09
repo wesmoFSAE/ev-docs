@@ -17,4 +17,9 @@ The EV system consists of several interconnected domains:
 
 The physical layout diagram below maps the components across their distinct vehicle zones, including the pedal box, low voltage box, accumulator, and main PCB box. Subsystems are strictly color-coded to allow rapid tracing on the car: **RED** indicates the High Voltage (HV) tractive path, **Blue** highlights the electronic controllers, and **Orange** defines the hardwired shutdown circuit.
 
-![2026 EV System Diagram](diagram.svg)
+![2026 EV System Diagram](./docs/images/diagram.svg)
+
+* **Subsystem Links:**
+  * [⚡ Accumulator Overview](./docs/accumulator.md)
+  * [🛡️ Electrical Safety System](./docs/electrical_safety_system.md)
+  * [🔌 CAN Bus Architecture](./docs/can_architecture.md)

@@ -1,3 +1,5 @@
+[← Back to System Overview](../README.md)
+
 # CAN Architecture
 
 ## Purpose
@@ -87,4 +89,4 @@ The `.dbc` file is the absolute single source of truth for all CAN communication
 To prevent documentation drift, the detailed bit-level message summaries and signal structures are automatically parsed out of the design file using an automation script (`generate_docs.py`).
 
 *   **Master Design File:** `vehicle_network.dbc`
-*   **Detailed Message Catalogue:** See [CAN_Message_Catalogue.md](./CAN_Message_Catalogue.md) for the exact auto-generated index of CAN IDs, byte lengths, bit scaling, and signal locations.
+*   **Detailed Message Catalogue:** See [CAN_Message_Catalogue.md](./can/CAN_Message_Catalogue.md) for the exact auto-generated index of CAN IDs, byte lengths, bit scaling, and signal locations.

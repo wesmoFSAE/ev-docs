@@ -1,3 +1,5 @@
+[← Back to System Overview](../README.md)
+
 # Electrical Safety System
 
 ## Purpose

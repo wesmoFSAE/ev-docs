@@ -14,6 +14,7 @@ def generate_message_catalogue(dbc_path, output_filename="CAN_Message_Catalogue.
 
     with open(output_filename, "w", encoding="utf-8") as f:
         # --- INTRODUCTION & CONCEPTUAL OVERVIEW ---
+        f.write("\n[← Back to CAN Overview](../can_architecture.md)\n\n")
         f.write("# CAN Message Catalogue\n\n")
         f.write("## Purpose\n\n")
         f.write("This document provides a summary of the CAN messages used within the Formula SAE electric vehicle.\n\n")
