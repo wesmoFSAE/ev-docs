@@ -19,7 +19,10 @@ The physical layout diagram below maps the components across their distinct vehi
 
 ![2026 EV System Diagram](./docs/images/diagram.svg)
 
+
 * **Subsystem Links:**
   * [⚡ Accumulator Overview](./docs/accumulator.md)
   * [🛡️ Electrical Safety System](./docs/electrical_safety_system.md)
   * [🔌 CAN Bus Architecture](./docs/can_architecture.md)
+  * [🎛️ MoTeC M150 Overview](./docs/motec_m150.md)
+  * [⚙️ emDrive H300 Overview](./docs/emdrive.md)
