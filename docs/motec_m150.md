@@ -30,6 +30,25 @@ vehicle data to control the electric drivetrain.
 - **Data Logging:** Records vehicle data for testing,
   fault diagnosis and performance analysis.
 
+## System Diagram
+
+```mermaid
+flowchart TD
+    A[Accelerator Pedal Sensors] --> M
+    B[Brake Pressure Sensors] --> M
+    C[Driver Switches] --> M
+    D[12 V Supply] --> M
+
+    M[MoTeC M150 - VCU]
+
+    M <-->|CAN| E[Motor Controller]
+    M <-->|CAN| F[Orion BMS 2]
+    M <-->|CAN| G[MoTeC C127 Dashboard]
+    M <-->|Ethernet| H[Laptop - M1 Tune]
+```
+
+Functional overview of the M150 and its main interfaces.
+
 ## References
 
 - [MoTeC M150 Specifications](https://www.motec.com.au/products/M150)
